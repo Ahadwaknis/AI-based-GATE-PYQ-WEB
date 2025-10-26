@@ -1,0 +1,92 @@
+[
+  {
+    "question": "What is the contrapositive of the statement: 'If it rains, then the ground gets wet'?",
+    "options": [
+      "If the ground gets wet, then it rains",
+      "If it does not rain, then the ground does not get wet",
+      "If the ground does not get wet, then it does not rain",
+      "If it rains, the ground does not get wet"
+    ],
+    "answer": "If the ground does not get wet, then it does not rain",
+    "year": "GATE 2022",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of the following is a tautology?",
+    "options": [
+      "P ∧ ¬P",
+      "P ∨ ¬P",
+      "¬(P ∨ Q)",
+      "P → Q ∧ Q → P"
+    ],
+    "answer": "P ∨ ¬P",
+    "year": "GATE 2021",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "How many onto functions are possible from set A = {1,2,3} to B = {a,b}?",
+    "options": ["6", "8", "2", "4"],
+    "answer": "6",
+    "year": "GATE 2020",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the number of binary relations on a set with 3 elements?",
+    "options": ["8", "27", "64", "512"],
+    "answer": "512",
+    "year": "GATE 2019",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of the following is true for a partially ordered set?",
+    "options": [
+      "Reflexive, symmetric, transitive",
+      "Antisymmetric, reflexive, transitive",
+      "Symmetric and transitive",
+      "None of these"
+    ],
+    "answer": "Antisymmetric, reflexive, transitive",
+    "year": "GATE 2018",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the chromatic number of a cycle with 5 vertices?",
+    "options": ["2", "3", "5", "4"],
+    "answer": "3",
+    "year": "GATE 2017",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "How many subsets of a set with 4 elements have exactly 2 elements?",
+    "options": ["4", "6", "8", "12"],
+    "answer": "6",
+    "year": "GATE 2016",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "In a simple graph with n vertices, the maximum number of edges is:",
+    "options": [
+      "n(n-1)/2",
+      "n(n+1)/2",
+      "2n",
+      "n²"
+    ],
+    "answer": "n(n-1)/2",
+    "year": "GATE 2015",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of the following is not a valid equivalence relation property?",
+    "options": ["Reflexivity", "Symmetry", "Transitivity", "Antisymmetry"],
+    "answer": "Antisymmetry",
+    "year": "GATE 2014",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "The number of permutations of the word 'DISCRETE' is:",
+    "options": ["40320", "20160", "10080", "2520"],
+    "answer": "20160",
+    "year": "GATE 2013",
+    "shift": "Forenoon"
+  }
+]

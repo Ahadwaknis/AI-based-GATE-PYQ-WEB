@@ -1,0 +1,72 @@
+[
+  {
+    "question": "What is the time complexity of binary search?",
+    "options": ["O(n)", "O(log n)", "O(n^2)", "O(1)"],
+    "answer": "O(log n)",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Dijkstra's algorithm does not work correctly with:",
+    "options": ["Positive weights", "Zero weights", "Negative weights", "Directed graphs"],
+    "answer": "Negative weights",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "What is the best case complexity of quicksort?",
+    "options": ["O(n^2)", "O(n log n)", "O(log n)", "O(n)"],
+    "answer": "O(n log n)",
+    "year": "GATE 2016",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which algorithm uses divide and conquer?",
+    "options": ["Bubble sort", "Quick sort", "Insertion sort", "Selection sort"],
+    "answer": "Quick sort",
+    "year": "GATE 2015",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of the following is used for cycle detection in a graph?",
+    "options": ["DFS", "BFS", "Prim's", "Kruskal's"],
+    "answer": "DFS",
+    "year": "GATE 2017",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "The best sorting algorithm in average case is:",
+    "options": ["Merge Sort", "Selection Sort", "Bubble Sort", "Insertion Sort"],
+    "answer": "Merge Sort",
+    "year": "GATE 2022",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of the following is not a greedy algorithm?",
+    "options": ["Dijkstra", "Kruskal", "Prim", "Bellman-Ford"],
+    "answer": "Bellman-Ford",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Dynamic programming is used when:",
+    "options": ["Overlapping subproblems", "No recursion", "No loops", "Greedy fails"],
+    "answer": "Overlapping subproblems",
+    "year": "GATE 2013",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which algorithm is used for shortest path in a graph?",
+    "options": ["Dijkstra", "DFS", "BFS", "Kruskal"],
+    "answer": "Dijkstra",
+    "year": "GATE 2021",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which sorting algorithm is in-place and unstable?",
+    "options": ["Quick sort", "Heap sort", "Merge sort", "Bubble sort"],
+    "answer": "Heap sort",
+    "year": "GATE 2018",
+    "shift": "Forenoon"
+  }
+]

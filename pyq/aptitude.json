@@ -1,0 +1,72 @@
+[
+  {
+    "question": "If a train moves at 60 km/h and covers a distance in 30 minutes, what is the distance?",
+    "options": ["30 km", "25 km", "20 km", "35 km"],
+    "answer": "30 km",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Find the next term in the series: 2, 4, 8, 16, __?",
+    "options": ["18", "24", "30", "32"],
+    "answer": "32",
+    "year": "GATE 2021",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the value of x: 3x - 5 = 16?",
+    "options": ["5", "7", "8", "9"],
+    "answer": "7",
+    "year": "GATE 2017",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "A clock shows 3:00. What is the angle between the hour and minute hand?",
+    "options": ["60°", "90°", "75°", "45°"],
+    "answer": "90°",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "If 20% of a number is 50, then the number is?",
+    "options": ["100", "200", "250", "300"],
+    "answer": "250",
+    "year": "GATE 2016",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "If the average of 3 numbers is 20, what is their total?",
+    "options": ["40", "60", "80", "100"],
+    "answer": "60",
+    "year": "GATE 2015",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "A man can do a job in 10 days, another in 15. Together they can do it in?",
+    "options": ["6 days", "5 days", "9 days", "12 days"],
+    "answer": "6 days",
+    "year": "GATE 2018",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the simple interest on ₹1000 at 5% for 2 years?",
+    "options": ["₹100", "₹150", "₹200", "₹250"],
+    "answer": "₹100",
+    "year": "GATE 2013",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "In a class, 60% are boys. If there are 30 girls, total students are?",
+    "options": ["60", "75", "80", "90"],
+    "answer": "75",
+    "year": "GATE 2022",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Find the odd one out: 3, 5, 7, 11, 14, 17",
+    "options": ["5", "14", "11", "17"],
+    "answer": "14",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  }
+]

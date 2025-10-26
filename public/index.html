@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | GATE PYQs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #tsparticles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 1.25rem;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+      margin-top: 10vh;
+      animation: slideUp 0.6s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1.75rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 2.5rem;
+      border: 1px solid #ccc;
+      border-radius: 0.6rem;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .input-group input:focus {
+      border-color: #007bff;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 2.5rem;
+      top: 1rem;
+      font-size: 0.95rem;
+      color: #888;
+      pointer-events: none;
+      transition: 0.2s ease all;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: -0.6rem;
+      left: 1.2rem;
+      background: white;
+      padding: 0 0.3rem;
+      font-size: 0.75rem;
+      color: #007bff;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 0.9rem;
+      transform: translateY(-50%);
+      color: #aaa;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .btn-container {
+      position: relative;
+    }
+
+    button#login-btn {
+      width: 100%;
+      padding: 0.95rem;
+      background: linear-gradient(to right, #007bff, #6610f2);
+      border: none;
+      border-radius: 0.6rem;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    button#login-btn.success {
+      background-color: #28a745;
+    }
+
+    button#login-btn.success::after {
+      content: '✔';
+      position: absolute;
+      right: 1.2rem;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .spinner {
+      position: absolute;
+      top: 50%;
+      right: 1.5rem;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: 3px solid #fff;
+      border-top: 3px solid #007bff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      display: none;
+      z-index: 2;
+    }
+
+    @keyframes spin {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .google-btn {
+      margin-top: 1rem;
+      background: white;
+      color: #444;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 0.6rem;
+      padding: 0.8rem;
+      cursor: pointer;
+    }
+
+    .google-btn img {
+      height: 20px;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="tsparticles"></div>
+
+  <div class="container">
+    <form id="login-form" autocomplete="off">
+      <h2>Login</h2>
+
+      <div class="input-group">
+        <input type="email" id="email" required placeholder=" " />
+        <label for="email">Email</label>
+        <i class="fas fa-envelope"></i>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="password" required placeholder=" " />
+        <label for="password">Password</label>
+        <i class="fas fa-lock"></i>
+        <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+      </div>
+
+      <div class="btn-container">
+        <button type="submit" id="login-btn">Login</button>
+        <div class="spinner" id="spinner"></div>
+      </div>
+
+      <div class="google-btn" onclick="alert('This is just a demo. Google Login not linked yet!')">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google logo" />
+        Sign in with Google
+      </div>
+
+      <p>Don't have an account? <a href="register.html">Register</a></p>
+    </form>
+  </div>
+
+  <script>
+    tsParticles.load("tsparticles", {
+      particles: {
+        number: { value: 80 },
+        color: { value: "#ffffff" },
+        size: { value: 3 },
+        move: { enable: true, speed: 1 },
+        opacity: { value: 0.6 },
+        links: { enable: true, color: "#ffffff", distance: 100 },
+      },
+      background: { color: "#000" }
+    });
+
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      const icon = document.querySelector(".toggle-password");
+      const isShown = pwd.type === "text";
+      pwd.type = isShown ? "password" : "text";
+      icon.classList.toggle("fa-eye");
+      icon.classList.toggle("fa-eye-slash");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const spinner = document.getElementById("spinner");
+      const loginBtn = document.getElementById("login-btn");
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        spinner.style.display = "block";
+        loginBtn.disabled = true;
+
+        setTimeout(() => {
+          spinner.style.display = "none";
+          loginBtn.classList.add("success");
+          loginBtn.textContent = "Success";
+          localStorage.setItem("currentUser", JSON.stringify(user));
+          setTimeout(() => {
+            window.location.href = "home.html";
+          }, 1000);
+        }, 1200);
+      } else {
+        emailInput.classList.add("error");
+        passwordInput.classList.add("error");
+        alert("❌ Invalid email or password.");
+      }
+    });
+  </script>
+</body>
+</html>

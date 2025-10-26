@@ -1,0 +1,77 @@
+[
+  {
+    "question": "If A is a 3×3 matrix with det(A) = 5, what is det(2A)?",
+    "options": ["40", "30", "5", "120"],
+    "answer": "40",
+    "year": "GATE 2017",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "What is the Laplace transform of sin(at)?",
+    "options": ["a/(s^2 + a^2)", "s/(s^2 + a^2)", "1/(s+a)", "a/s"],
+    "answer": "a/(s^2 + a^2)",
+    "year": "GATE 2018",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "The eigenvalues of a unitary matrix lie on:",
+    "options": ["Real axis", "Imaginary axis", "Unit circle", "Origin"],
+    "answer": "Unit circle",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "The rank of a matrix A is equal to:",
+    "options": [
+      "The number of non-zero rows in its row echelon form",
+      "Number of rows",
+      "Number of columns",
+      "Determinant of A"
+    ],
+    "answer": "The number of non-zero rows in its row echelon form",
+    "year": "GATE 2021",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "The Fourier transform of a delta function δ(t) is:",
+    "options": ["1", "0", "∞", "t"],
+    "answer": "1",
+    "year": "GATE 2019",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "The value of ∫0^∞ e^(-at) dt is:",
+    "options": ["1/a", "a", "∞", "0"],
+    "answer": "1/a",
+    "year": "GATE 2022",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "For a normal distribution, mean = median = ___?",
+    "options": ["Mode", "0", "1", "Standard Deviation"],
+    "answer": "Mode",
+    "year": "GATE 2016",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "If a vector is orthogonal to all basis vectors, it is:",
+    "options": ["Zero vector", "Unit vector", "Eigenvector", "Infinite"],
+    "answer": "Zero vector",
+    "year": "GATE 2015",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of these is a linear transformation?",
+    "options": ["f(x) = 2x", "f(x) = x^2", "f(x) = sin(x)", "f(x) = log(x)"],
+    "answer": "f(x) = 2x",
+    "year": "GATE 2013",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the derivative of ln(x)?",
+    "options": ["1/x", "x", "log x", "0"],
+    "answer": "1/x",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  }
+]

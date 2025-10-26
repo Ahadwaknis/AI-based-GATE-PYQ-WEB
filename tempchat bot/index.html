@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatBot</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+    #chatbox { border: 1px solid #ccc; padding: 10px; height: 400px; overflow-y: scroll; }
+    .msg { margin: 10px 0; }
+    .user { color: blue; }
+    .bot { color: green; }
+  </style>
+</head>
+<body>
+  <h2>💬 Simple ChatBot</h2>
+  <div id="chatbox"></div>
+  <input id="message" placeholder="Type your message..." style="width:80%">
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    async function sendMessage() {
+      const msgInput = document.getElementById("message");
+      const chatBox = document.getElementById("chatbox");
+      const userMsg = msgInput.value.trim();
+      if (!userMsg) return;
+
+      chatBox.innerHTML += `<div class='msg user'><b>You:</b> ${userMsg}</div>`;
+      msgInput.value = "";
+
+      const response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMsg })
+      });
+
+      const data = await response.json();
+      if (data.reply) {
+        chatBox.innerHTML += `<div class='msg bot'><b>Bot:</b> ${data.reply}</div>`;
+      } else {
+        chatBox.innerHTML += `<div class='msg bot'><b>Error:</b> ${data.error}</div>`;
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

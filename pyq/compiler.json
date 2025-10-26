@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Which phase of the compiler translates source code into tokens?",
+    "options": ["Syntax analysis", "Lexical analysis", "Semantic analysis", "Code generation"],
+    "answer": "Lexical analysis",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which parser is used in compilers?",
+    "options": ["Top-down", "Bottom-up", "LR parser", "Both A and C"],
+    "answer": "Both A and C",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which data structure is used in syntax analysis?",
+    "options": ["Stack", "Queue", "Array", "Linked list"],
+    "answer": "Stack",
+    "year": "GATE 2021",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which grammar is used in programming languages?",
+    "options": ["Regular", "Context-free", "Unrestricted", "None"],
+    "answer": "Context-free",
+    "year": "GATE 2016",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the output of lexical analyzer?",
+    "options": ["Parse tree", "Syntax tree", "Tokens", "Intermediate code"],
+    "answer": "Tokens",
+    "year": "GATE 2017",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "What is the main purpose of syntax analysis?",
+    "options": ["Token generation", "Parse tree generation", "Optimization", "None"],
+    "answer": "Parse tree generation",
+    "year": "GATE 2018",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of the following is an error recovery technique?",
+    "options": ["Panic mode", "Top-down", "Left recursion", "All of these"],
+    "answer": "Panic mode",
+    "year": "GATE 2015",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "YACC is used for:",
+    "options": ["Lexical analysis", "Code generation", "Syntax analysis", "Optimization"],
+    "answer": "Syntax analysis",
+    "year": "GATE 2013",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which phase is responsible for type checking?",
+    "options": ["Lexical", "Syntax", "Semantic", "Intermediate"],
+    "answer": "Semantic",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of these is NOT an intermediate representation?",
+    "options": ["Three address code", "Parse tree", "Abstract syntax tree", "Bytecode"],
+    "answer": "Bytecode",
+    "year": "GATE 2022",
+    "shift": "Afternoon"
+  }
+]

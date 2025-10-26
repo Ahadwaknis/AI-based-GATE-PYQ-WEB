@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Which normal form is based on the concept of full functional dependency?",
+    "options": ["1NF", "2NF", "3NF", "BCNF"],
+    "answer": "2NF",
+    "year": "GATE 2021",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which SQL command is used to remove duplicates?",
+    "options": ["REMOVE", "DELETE", "DISTINCT", "DROP"],
+    "answer": "DISTINCT",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of the following is not a type of join?",
+    "options": ["Inner Join", "Outer Join", "Side Join", "Natural Join"],
+    "answer": "Side Join",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What does ACID stand for in DBMS?",
+    "options": ["Atomicity, Consistency, Isolation, Durability", "Access, Control, Integrity, Durability", "Atomicity, Control, Isolation, Dependency", "None"],
+    "answer": "Atomicity, Consistency, Isolation, Durability",
+    "year": "GATE 2018",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which data model uses E-R diagrams?",
+    "options": ["Relational", "Hierarchical", "Network", "Entity-Relationship"],
+    "answer": "Entity-Relationship",
+    "year": "GATE 2017",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of these is not a DDL command?",
+    "options": ["CREATE", "ALTER", "SELECT", "DROP"],
+    "answer": "SELECT",
+    "year": "GATE 2016",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which key uniquely identifies each record?",
+    "options": ["Candidate key", "Primary key", "Foreign key", "Composite key"],
+    "answer": "Primary key",
+    "year": "GATE 2015",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which SQL keyword is used to sort results?",
+    "options": ["ORDER BY", "GROUP BY", "SORT", "ARRANGE"],
+    "answer": "ORDER BY",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which type of join returns all rows when there is a match in either table?",
+    "options": ["INNER JOIN", "FULL OUTER JOIN", "LEFT JOIN", "RIGHT JOIN"],
+    "answer": "FULL OUTER JOIN",
+    "year": "GATE 2013",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the result of a CROSS JOIN?",
+    "options": ["Union", "Intersection", "Cartesian product", "Difference"],
+    "answer": "Cartesian product",
+    "year": "GATE 2022",
+    "shift": "Afternoon"
+  }
+]

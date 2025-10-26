@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Doubt Solver</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #121212;
+  color: #fff;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+#sidebar {
+  width: 0;
+  background: #1e1e1e;
+  color: #fff;
+  overflow-x: hidden;
+  transition: width 0.3s;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+}
+#sidebar.open { width: 250px; }
+#sidebar-header { padding: 15px; font-weight: bold; font-size: 18px; text-align: center; border-bottom: 1px solid #333; }
+#history { flex: 1; overflow-y: auto; padding: 10px; }
+.history-section { margin-bottom: 15px; }
+.history-section-title { font-weight: bold; margin-bottom: 5px; color: #4a90e2; }
+.history-item { padding: 5px; cursor: pointer; border-radius: 5px; }
+.history-item:hover { background: #2c2c2c; }
+
+/* Chat container */
+#chat-container { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* Chat header */
+#chat-header { padding: 15px; background: #1f1f1f; text-align: left; font-size: 20px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+#toggle-sidebar { font-size: 20px; cursor: pointer; color: #888; }
+#toggle-sidebar:hover { color: #4a90e2; }
+
+/* Chat log */
+#log { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #121212; }
+
+/* Chat bubbles */
+.message { max-width: 80%; padding: 12px 15px; border-radius: 15px; opacity: 0; animation: fadeInUp 0.3s forwards; line-height: 1.5; }
+.user { background: #4a90e2; color: #fff; align-self: flex-end; border-bottom-right-radius: 0; }
+.ai { background: #2c2c2c; color: #fff; align-self: flex-start; border-bottom-left-radius: 0; }
+
+/* Input area */
+#input-area { display: flex; padding: 10px; gap: 10px; background: #1f1f1f; border-top: 1px solid #333; }
+#question { flex: 1; padding: 12px 15px; border-radius: 25px; border: none; outline: none; font-size: 16px; background: #2c2c2c; color: #fff; }
+.icon-btn { width: 50px; height: 50px; border-radius: 50%; border: none; background: #4a90e2; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background 0.3s; }
+.icon-btn:hover { background: #357ab7; }
+
+/* Animations */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div id="sidebar">
+  <div id="sidebar-header">History</div>
+  <div id="history"></div>
+</div>
+
+<!-- Chat container -->
+<div id="chat-container">
+  <div id="chat-header">
+    💬 Local Doubt Solver
+    <i id="toggle-sidebar" class="fa-solid fa-bars"></i>
+  </div>
+
+  <div id="log"></div>
+
+  <!-- Input area -->
+  <div id="input-area">
+    <button class="icon-btn" id="file-btn" title="Upload File"><i class="fa-solid fa-file"></i></button>
+    <button class="icon-btn" id="voice-btn" title="Voice Input"><i class="fa-solid fa-microphone"></i></button>
+    <input type="text" id="question" placeholder="Ask your doubt..." onkeypress="if(event.key==='Enter'){sendQuestion();}">
+    <button class="icon-btn" id="send-btn" title="Send Question"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script>
+  // Check if user is logged in
+const user = JSON.parse(localStorage.getItem("currentUser"));
+if(!user){
+    alert("Please login first");
+    window.location.href = "index.html"; // redirect to login page
+}
+
+// Sidebar toggle
+const sidebar = document.getElementById('sidebar');
+document.getElementById('toggle-sidebar').onclick = () => { sidebar.classList.toggle('open'); };
+
+
+// History
+const historyEl = document.getElementById('history');
+let history = [];
+function addToHistory(question) {
+  history.unshift(question);
+  renderHistory();
+}
+function renderHistory() {
+  historyEl.innerHTML = '';
+  const section = document.createElement('div');
+  section.className = 'history-section';
+  const title = document.createElement('div');
+  title.className = 'history-section-title';
+  title.textContent = 'Previous Questions';
+  section.appendChild(title);
+  history.forEach(q => {
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.textContent = q;
+    item.onclick = () => { document.getElementById('question').value = q; sendQuestion(); };
+    section.appendChild(item);
+  });
+  historyEl.appendChild(section);
+}
+
+// File upload
+document.getElementById('file-btn').onclick = () => {
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.onchange = () => {
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById('question').value = reader.result.slice(0, 500);
+      sendQuestion();
+    };
+    reader.readAsText(file);
+  };
+  fileInput.click();
+};
+
+// Voice input
+document.getElementById('voice-btn').onclick = () => {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = 'en-US';
+  recognition.start();
+  recognition.onresult = (event) => {
+    document.getElementById('question').value = event.results[0][0].transcript;
+  };
+};
+
+// Send question
+document.getElementById('send-btn').onclick = sendQuestion;
+
+async function sendQuestion() {
+  const input = document.getElementById('question');
+  const q = input.value.trim();
+  if(!q) return;
+  addToHistory(q);
+
+  const log = document.getElementById('log');
+
+  // User message
+  const userMsg = document.createElement('div');
+  userMsg.className = 'message user';
+  userMsg.textContent = q;
+  log.appendChild(userMsg);
+  input.value = '';
+  log.scrollTop = log.scrollHeight;
+
+  try {
+    const res = await fetch('http://127.0.0.1:5000/ask', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question: q})
+    });
+    const data = await res.json();
+
+    // AI message formatted
+// AI message formatted
+const aiMsg = document.createElement('div');
+aiMsg.className = 'message ai';
+
+// Format each line with bullets
+aiMsg.innerHTML = data.answer
+  .split('\n')
+  .map(line => line.trim())
+  .filter(line => line.length > 0)
+  .map(line => `✨ ${line}`)
+  .join('<br><br>');
+
+// Add Copy button
+const copyBtn = document.createElement('button');
+copyBtn.textContent = '📋 Copy';
+copyBtn.className = 'icon-btn';
+copyBtn.style.marginTop = '5px';
+copyBtn.style.width = '70px';
+copyBtn.style.height = '30px';
+copyBtn.style.fontSize = '14px';
+copyBtn.onclick = () => {
+  navigator.clipboard.writeText(data.answer).then(() => {
+    copyBtn.textContent = '✅ Copied!';
+    setTimeout(() => copyBtn.textContent = '📋 Copy', 2000);
+  });
+};
+aiMsg.appendChild(copyBtn);
+
+log.appendChild(aiMsg);
+log.scrollTop = log.scrollHeight;
+
+
+  } catch(err) {
+    const errMsg = document.createElement('div');
+    errMsg.className = 'message ai';
+    errMsg.textContent = "❌ Error: Could not get response from backend.";
+    log.appendChild(errMsg);
+    log.scrollTop = log.scrollHeight;
+  }
+}
+</script>
+
+</body>
+</html>

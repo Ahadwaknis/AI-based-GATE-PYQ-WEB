@@ -1,0 +1,251 @@
+<!-- 🔲 Sidebar Container -->
+<div class="sidebar show" id="sidebar">
+  <div class="sidebar-header">
+    <button onclick="toggleSidebar()" class="toggle-btn">☰</button>
+    <h3>GATE PYQs</h3>
+  </div>
+ <a href="home.html">🏠 Home</a>
+  <a href="video-solutions.html">🎥 Video Solutions</a>
+ <a href="subjects.html">📝 Subject Wise Test</a>
+ <a href="mocktest.html">🤖 AI-Based GATE Test</a>
+<a href="notes.html">🗒️ Notes</a>
+<a href="doubtsolver.html">❓ Doubt Solver</a>
+<a href="timer.html">⏱️ Timer</a>
+<a href="profile.html">👤 Profile</a>
+
+
+
+
+  
+  <div class="dark-mode-toggle">
+    <span>🌙 Dark Mode</span>
+    <label class="switch">
+      <input type="checkbox" id="darkSwitch" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <button class="logout" id="logoutBtn">Logout</button>
+</div>
+
+<!-- 🔘 Floating Button -->
+<button id="sidebarToggle" onclick="toggleSidebar()" class="sidebar-float-btn">☰</button>
+
+<!-- ✅ Sidebar Styles -->
+<style>
+  .sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #1e1e2f, #28283a);
+    color: white;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1000;
+    font-family: 'Segoe UI', sans-serif;
+    transform: translateX(0);
+    transition: transform 0.4s ease-in-out;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .sidebar.hide {
+    transform: translateX(-100%);
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .toggle-btn {
+    background: none;
+    border: none;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+  }
+  .sidebar-float-btn {
+  z-index: 500;
+}
+
+.logout {
+  position: relative;
+  z-index: 1100;
+}
+
+  .sidebar h3 {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: white;
+    text-decoration: none;
+    padding: 0.7rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .sidebar a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    padding-left: 1.4rem;
+  }
+
+  .dark-mode-toggle {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 24px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: 0.4s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.4s;
+  }
+
+  input:checked + .slider {
+    background-color: #555;
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(26px);
+  }
+
+  .logout {
+    margin-top: 1.5rem;
+    padding: 0.6rem;
+    background: #e74c3c;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .logout:hover {
+    background-color: #c0392b;
+  }
+
+  body.dark {
+    background-color: #1a1a2e;
+    color: white;
+  }
+
+  body.dark .sidebar {
+    background: linear-gradient(180deg, #0f0f1f, #1a1a2e);
+  }
+
+  .sidebar-float-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100;
+    background-color: #1e1e2f;
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  @media(min-width: 768px) {
+    .sidebar.show ~ .sidebar-float-btn {
+      display: none;
+    }
+  }
+</style>
+
+<!-- ✅ JavaScript -->
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.classList.toggle("hide");
+  }
+  
+  document.addEventListener("DOMContentLoaded", function () {
+  const sidebar = document.getElementById("sidebar");
+  if (window.innerWidth < 768) {
+    sidebar.classList.add("hide");
+  }
+});
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const logoutBtn = document.getElementById("logoutBtn");
+    const darkSwitch = document.getElementById("darkSwitch");
+
+    // ✅ Logout functionality
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        localStorage.removeItem("currentUser");
+        alert("Logged out successfully.");
+        window.location.href = "index.html";
+      });
+    }
+
+    // ✅ Auth check
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    if (!user) {
+      alert("You must log in first.");
+      window.location.href = "index.html";
+    }
+
+    // ✅ Dark mode init
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark");
+      if (darkSwitch) darkSwitch.checked = true;
+    }
+
+    // ✅ Dark mode toggle
+    if (darkSwitch) {
+      darkSwitch.addEventListener("change", function () {
+        document.body.classList.toggle("dark");
+        localStorage.setItem("darkMode", document.body.classList.contains("dark"));
+      });
+    }
+  });
+</script>

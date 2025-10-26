@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz</title>
+<style>
+body { font-family:'Inter',sans-serif; padding:20px; }
+#question-card { background:white; padding:20px; border-radius:12px; max-width:600px; margin:auto; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+.options-container label { display:block; margin:10px 0; }
+button { padding:0.5rem 1rem; margin:5px; border:none; border-radius:8px; cursor:pointer; background:#4f46e5; color:white; }
+button:hover { background:#4338ca; }
+#calculator { width:100%; height:400px; display:none; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<h2 id="subject-title"></h2>
+<button onclick="toggleCalculator()">🧮 Calculator</button>
+<iframe id="calculator" src="https://www.desmos.com/scientific"></iframe>
+
+<div id="question-card">
+  <div id="question">Loading...</div>
+  <div id="options" class="options-container"></div>
+  <div>
+    <button onclick="prevQuestion()">⏮ Prev</button>
+    <button onclick="submitAnswer()">Submit Answer</button>
+    <button onclick="nextQuestion()">Next ⏭</button>
+    <button onclick="submitTest()">Submit Test</button>
+  </div>
+</div>
+
+<script>
+let questions=[], current=0, answers=[];
+const subject = localStorage.getItem("subject");
+document.getElementById("subject-title").innerText = subject.toUpperCase();
+
+async function loadQuestions(){
+  const res = await fetch("/get-questions", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({subject})
+  });
+  const data = await res.json();
+  if(data.questions){
+    questions = data.questions;
+    answers = Array(questions.length).fill(null);
+    loadQuestion();
+  } else {
+    alert("No questions found");
+  }
+}
+loadQuestions();
+
+function loadQuestion(){
+  if(!questions[current]) return;
+  const q = questions[current];
+  document.getElementById("question").innerHTML = `<strong>Q${current+1}:</strong> ${q.question}`;
+  document.getElementById("options").innerHTML = q.options.map(opt=>`<label><input type="radio" name="opt" value="${opt}"> ${opt}</label>`).join("");
+  document.querySelectorAll("input[name='opt']").forEach(input=>{if(answers[current]===input.value) input.checked=true;});
+}
+
+function prevQuestion(){ if(current>0){ current--; loadQuestion(); } }
+function nextQuestion(){ if(current<questions.length-1){ current++; loadQuestion(); } }
+function submitAnswer(){
+  const selected = document.querySelector("input[name='opt']:checked");
+  if(!selected){ alert("Select an option"); return; }
+  answers[current] = selected.value;
+  nextQuestion();
+}
+
+function submitTest(){
+  let score = answers.filter((a,i)=>a===questions[i].answer).length;
+  let percent = ((score/questions.length)*100).toFixed(2);
+  document.getElementById("question-card").innerHTML = `<h2>Test Summary</h2>
+    <p>Score: ${score}/${questions.length}</p>
+    <p>Accuracy: ${percent}%</p>
+    <button onclick="window.location.href='subject.html'">Back to Subjects</button>`;
+}
+
+function toggleCalculator(){
+  const calc = document.getElementById("calculator");
+  calc.style.display = calc.style.display==="none"?"block":"none";
+}
+</script>
+</body>
+</html>

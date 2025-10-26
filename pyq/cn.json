@@ -1,0 +1,71 @@
+[
+  {
+    "question": "What is the full form of DNS?",
+    "options": ["Domain Network Service", "Domain Name System", "Data Network Service", "Domain Naming System"],
+    "answer": "Domain Name System",
+    "year": "GATE 2021",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which layer is responsible for routing?",
+    "options": ["Transport", "Network", "Data Link", "Physical"],
+    "answer": "Network",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which protocol is connection-oriented?",
+    "options": ["UDP", "IP", "TCP", "HTTP"],
+    "answer": "TCP",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "IP address 192.168.1.1 belongs to which class?",
+    "options": ["A", "B", "C", "D"],
+    "answer": "C",
+    "year": "GATE 2018",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which device works at data link layer?",
+    "options": ["Router", "Switch", "Hub", "Repeater"],
+    "answer": "Switch",
+    "year": "GATE 2017",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the maximum size of an IPv4 packet?",
+    "options": ["65535 bytes", "512 bytes", "1024 bytes", "8192 bytes"],
+    "answer": "65535 bytes",
+    "year": "GATE 2016",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of these is a transport layer protocol?",
+    "options": ["TCP", "IP", "Ethernet", "ARP"],
+    "answer": "TCP",
+    "year": "GATE 2015",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which protocol does ping use?",
+    "options": ["TCP", "UDP", "ICMP", "HTTP"],
+    "answer": "ICMP",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of the following is not a network topology?",
+    "options": ["Star", "Ring", "Mesh", "Treehouse"],
+    "answer": "Treehouse",
+    "year": "GATE 2013",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What port number is used by HTTP?",
+    "options": ["21", "22", "80", "443"],
+    "answer": "80",
+    "year": "GATE 2022",
+    "shift": "Afternoon"
+  }

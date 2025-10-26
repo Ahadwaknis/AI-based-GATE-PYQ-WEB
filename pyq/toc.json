@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Which of the following is accepted by a finite automaton?",
+    "options": ["Context-free languages", "Recursive languages", "Regular languages", "Turing recognizable"],
+    "answer": "Regular languages",
+    "year": "GATE 2021",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of the following cannot be accepted by PDA?",
+    "options": ["L = {a^n b^n | n≥0}", "L = {a^n b^m | n,m≥0}", "L = {a^n b^n c^n | n≥0}", "None"],
+    "answer": "L = {a^n b^n c^n | n≥0}",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "The pumping lemma is used to prove?",
+    "options": ["Grammar is ambiguous", "Language is regular", "Language is not regular", "Language is recursive"],
+    "answer": "Language is not regular",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of the following is not regular?",
+    "options": ["a*", "(a+b)*", "a^n b^n", "a*b*"],
+    "answer": "a^n b^n",
+    "year": "GATE 2018",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "CFGs are used to define?",
+    "options": ["Regular languages", "Machine languages", "Programming languages", "Natural languages"],
+    "answer": "Programming languages",
+    "year": "GATE 2017",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which machine has the highest computing power?",
+    "options": ["DFA", "PDA", "Turing Machine", "Moore Machine"],
+    "answer": "Turing Machine",
+    "year": "GATE 2016",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which language is not context-free?",
+    "options": ["L1: a^n b^n", "L2: a^n b^n c^n", "L3: a*b*", "L4: (a+b)*"],
+    "answer": "L2: a^n b^n c^n",
+    "year": "GATE 2015",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which machine uses a stack as memory?",
+    "options": ["DFA", "NFA", "PDA", "Turing Machine"],
+    "answer": "PDA",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which model defines algorithmic computation?",
+    "options": ["Finite Automata", "Pushdown Automata", "Turing Machine", "Grammar"],
+    "answer": "Turing Machine",
+    "year": "GATE 2013",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of these is true about regular expressions?",
+    "options": ["They define regular languages", "They are equivalent to DFAs", "They cannot define palindromes", "All of these"],
+    "answer": "All of these",
+    "year": "GATE 2022",
+    "shift": "Forenoon"
+  }
+]

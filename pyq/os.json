@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Which of the following is not a valid process state?",
+    "options": ["Ready", "Running", "Waiting", "Executing"],
+    "answer": "Executing",
+    "year": "GATE 2022",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which scheduling algorithm is non-preemptive?",
+    "options": ["Round Robin", "SJF", "Priority", "FCFS"],
+    "answer": "FCFS",
+    "year": "GATE 2021",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What causes thrashing in OS?",
+    "options": ["Low memory", "High CPU load", "Excessive paging", "Deadlock"],
+    "answer": "Excessive paging",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which system call is used to create a new process in Unix?",
+    "options": ["create", "exec", "fork", "start"],
+    "answer": "fork",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which is not a page replacement algorithm?",
+    "options": ["FIFO", "LRU", "OPT", "SJF"],
+    "answer": "SJF",
+    "year": "GATE 2018",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which mechanism is used for interprocess communication?",
+    "options": ["Pipes", "Signals", "Shared memory", "All of the above"],
+    "answer": "All of the above",
+    "year": "GATE 2017",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "A process in which state is waiting for CPU?",
+    "options": ["Ready", "Running", "Blocked", "Terminated"],
+    "answer": "Ready",
+    "year": "GATE 2016",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of these is not a type of kernel?",
+    "options": ["Microkernel", "Monolithic", "Hybrid", "Minikernel"],
+    "answer": "Minikernel",
+    "year": "GATE 2015",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which algorithm avoids deadlock by allocating resources beforehand?",
+    "options": ["Banker's Algorithm", "FIFO", "Round Robin", "LRU"],
+    "answer": "Banker's Algorithm",
+    "year": "GATE 2014",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "What is the main function of the OS?",
+    "options": ["Manage memory", "Manage CPU", "Manage devices", "All of the above"],
+    "answer": "All of the above",
+    "year": "GATE 2013",
+    "shift": "Afternoon"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Which data structure uses LIFO principle?",
+    "options": ["Queue", "Stack", "Linked List", "Array"],
+    "answer": "Stack",
+    "year": "GATE 2020",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "The time complexity to search an element in a balanced BST is:",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+    "answer": "O(log n)",
+    "year": "GATE 2018",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which traversal prints the nodes of a BST in sorted order?",
+    "options": ["Preorder", "Postorder", "Inorder", "Level order"],
+    "answer": "Inorder",
+    "year": "GATE 2016",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "A queue can be implemented using:",
+    "options": ["Only arrays", "Only stacks", "Stacks or arrays", "None"],
+    "answer": "Stacks or arrays",
+    "year": "GATE 2015",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "What is the maximum number of nodes in a binary tree of height h?",
+    "options": ["2^h", "2^h - 1", "2^(h+1) - 1", "2^(h-1) - 1"],
+    "answer": "2^(h+1) - 1",
+    "year": "GATE 2017",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "In circular queue, when front = rear, the queue is:",
+    "options": ["Empty", "Full", "Overflow", "None"],
+    "answer": "Empty",
+    "year": "GATE 2014",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which of the following is not a linear data structure?",
+    "options": ["Stack", "Queue", "Tree", "Array"],
+    "answer": "Tree",
+    "year": "GATE 2013",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "What is the worst case time for inserting in a hash table?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "answer": "O(n)",
+    "year": "GATE 2019",
+    "shift": "Afternoon"
+  },
+  {
+    "question": "Which data structure is used in recursion?",
+    "options": ["Queue", "Heap", "Stack", "Linked List"],
+    "answer": "Stack",
+    "year": "GATE 2021",
+    "shift": "Forenoon"
+  },
+  {
+    "question": "Which of these is used for BFS traversal?",
+    "options": ["Stack", "Queue", "Tree", "Set"],
+    "answer": "Queue",
+    "year": "GATE 2022",
+    "shift": "Afternoon"
+  }
+]

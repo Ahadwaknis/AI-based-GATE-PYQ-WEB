@@ -1,0 +1,82 @@
+[
+  {
+    "question": "Which logic gate is used in a half-adder?",
+    "options": ["AND and OR", "XOR and AND", "NAND and NOR", "OR and XOR"],
+    "answer": "XOR and AND",
+    "year": "GATE 2018",
+    "shift": "Forenoon",
+    "topic": "Adders"
+  },
+  {
+    "question": "What is the minimum number of flip-flops required to design a MOD-16 counter?",
+    "options": ["2", "4", "8", "16"],
+    "answer": "4",
+    "year": "GATE 2021",
+    "shift": "Afternoon",
+    "topic": "Counters"
+  },
+  {
+    "question": "The 2's complement of binary 1010 is:",
+    "options": ["0101", "1010", "0110", "0110"],
+    "answer": "0110",
+    "year": "GATE 2016",
+    "shift": "Forenoon",
+    "topic": "Number Systems"
+  },
+  {
+    "question": "A full adder has how many inputs and outputs?",
+    "options": ["2 inputs, 1 output", "3 inputs, 2 outputs", "2 inputs, 2 outputs", "4 inputs, 1 output"],
+    "answer": "3 inputs, 2 outputs",
+    "year": "GATE 2020",
+    "shift": "Afternoon",
+    "topic": "Adders"
+  },
+  {
+    "question": "Which flip-flop is used in shift registers?",
+    "options": ["SR", "JK", "D", "T"],
+    "answer": "D",
+    "year": "GATE 2019",
+    "shift": "Forenoon",
+    "topic": "Flip-Flops"
+  },
+  {
+    "question": "The logic expression A + A'B simplifies to:",
+    "options": ["A", "B", "A + B", "A'"],
+    "answer": "A + B",
+    "year": "GATE 2023",
+    "shift": "Afternoon",
+    "topic": "Boolean Algebra"
+  },
+  {
+    "question": "Which number system is base 8?",
+    "options": ["Binary", "Octal", "Decimal", "Hexadecimal"],
+    "answer": "Octal",
+    "year": "GATE 2015",
+    "shift": "Forenoon",
+    "topic": "Number Systems"
+  },
+  {
+    "question": "De Morgan’s first law is:",
+    "options": ["(AB)' = A' + B'", "(A + B)' = A'B'", "(A + B)' = A + B", "None"],
+    "answer": "(AB)' = A' + B'",
+    "year": "GATE 2017",
+    "shift": "Forenoon",
+    "topic": "Boolean Algebra"
+  },
+  {
+    "question": "NAND gate is called:",
+    "options": ["Universal gate", "Basic gate", "Complement gate", "Majority gate"],
+    "answer": "Universal gate",
+    "year": "GATE 2013",
+    "shift": "Afternoon",
+    "topic": "Logic Gates"
+  },
+  {
+    "question": "Gray code differs from binary code in:",
+    "options": ["Multiple bits change", "No change", "One-bit change per step", "2's complement logic"],
+    "answer": "One-bit change per step",
+    "year": "GATE 2014",
+    "shift": "Afternoon",
+    "topic": "Codes"
+  }
+]

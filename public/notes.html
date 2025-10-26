@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GATE Notes Viewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --bg: #f9fafb;
+      --text: #1f2937;
+      --card-bg: white;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 2rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 0.2rem;
+      display: inline-block;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #4338ca;
+    }
+
+    .pdf-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .pdf-viewer {
+      width: 90%;
+      height: 90%;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    iframe {
+      flex-grow: 1;
+      width: 100%;
+      border: none;
+      transform-origin: 0 0;
+    }
+
+    .modal-controls {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem;
+      background: #f3f4f6;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .close-btn {
+      background: crimson;
+      border: none;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false">
+
+  <!-- Sidebar -->
+  <div id="sidebar-container"></div>
+  <div id="overlay" class="overlay"></div>
+
+  <header>📚 GATE Notes</header>
+
+ <div class="container">
+  <div class="card">
+    <h3>Aptitude</h3>
+    <button class="btn" onclick="openPdf('aptitude')">View PDF</button>
+    <a class="btn" href="pdf/aptitude.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Algorithms</h3>
+    <button class="btn" onclick="openPdf('algo')">View PDF</button>
+    <a class="btn" href="pdf/algo.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Computer Networks</h3>
+    <button class="btn" onclick="openPdf('cn')">View PDF</button>
+    <a class="btn" href="pdf/cn.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Computer Architecture</h3>
+    <button class="btn" onclick="openPdf('coa')">View PDF</button>
+    <a class="btn" href="pdf/coa.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Compiler Design</h3>
+    <button class="btn" onclick="openPdf('compiler')">View PDF</button>
+    <a class="btn" href="pdf/compiler.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Digital Logic</h3>
+    <button class="btn" onclick="openPdf('dl')">View PDF</button>
+    <a class="btn" href="pdf/dl.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Discrete Mathematics</h3>
+    <button class="btn" onclick="openPdf('dm')">View PDF</button>
+    <a class="btn" href="pdf/dm.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Operating System</h3>
+    <button class="btn" onclick="openPdf('os')">View PDF</button>
+    <a class="btn" href="pdf/os.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Theory of Computation</h3>
+    <button class="btn" onclick="openPdf('tcs')">View PDF</button>
+    <a class="btn" href="pdf/tcs.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Data Structures</h3>
+    <button class="btn" onclick="openPdf('ds')">View PDF</button>
+    <a class="btn" href="pdf/ds.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>DBMS</h3>
+    <button class="btn" onclick="openPdf('dbms')">View PDF</button>
+    <a class="btn" href="pdf/dbms.pdf" download>Download PDF</a>
+  </div>
+
+  <div class="card">
+    <h3>Engineering Mathematics</h3>
+    <button class="btn" onclick="openPdf('em')">View PDF</button>
+    <a class="btn" href="pdf/em.pdf" download>Download PDF</a>
+  </div>
+</div>
+
+</div>
+  <!-- PDF Modal -->
+  <div id="pdfModal" class="pdf-modal">
+    <div class="pdf-viewer">
+      <div class="modal-controls">
+        <button class="close-btn" onclick="closePdf()">Close</button>
+        <div>
+          <button class="btn" onclick="zoomIn()">+</button>
+          <button class="btn" onclick="zoomOut()">-</button>
+          <button class="btn" onclick="resetZoom()">Reset</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" src=""></iframe>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Check if user is logged in
+const user = JSON.parse(localStorage.getItem("currentUser"));
+if(!user){
+    alert("Please login first");
+    window.location.href = "index.html"; // redirect to login page
+}
+
+    // Load sidebar dynamically
+    fetch("sidebar.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebar-container").innerHTML = html;
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+
+        window.toggleSidebar = function () {
+          if (!sidebar || !overlay) return;
+          sidebar.classList.toggle("hide");
+          overlay.style.display = sidebar.classList.contains("hide") ? "none" : "block";
+        };
+      });
+
+    AOS.init();
+
+    let currentZoom = 1;
+
+    function openPdf(fileName) {
+      const iframe = document.getElementById("pdfFrame");
+      iframe.src = `/pdf/${fileName}.pdf#toolbar=0&navpanes=0&scrollbar=0`;
+      iframe.style.transform = `scale(${currentZoom})`;
+      document.getElementById("pdfModal").style.display = "flex";
+    }
+
+    function closePdf() {
+      const iframe = document.getElementById("pdfFrame");
+      iframe.src = "";
+      currentZoom = 1;
+      document.getElementById("pdfModal").style.display = "none";
+    }
+
+    function zoomIn() {
+      currentZoom += 0.2;
+      document.getElementById("pdfFrame").style.transform = `scale(${currentZoom})`;
+    }
+
+    function zoomOut() {
+      if(currentZoom > 0.4) {
+        currentZoom -= 0.2;
+        document.getElementById("pdfFrame").style.transform = `scale(${currentZoom})`;
+      }
+    }
+
+    function resetZoom() {
+      currentZoom = 1;
+      document.getElementById("pdfFrame").style.transform = `scale(${currentZoom})`;
+    }
+
+    // Close modal if overlay clicked
+    document.getElementById("overlay").addEventListener("click", closePdf);
+  </script>
+
+</body>
+</html>
